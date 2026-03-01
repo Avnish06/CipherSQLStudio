@@ -1,0 +1,20 @@
+@use 'base';
+@use 'variables' as *;
+@use 'mixins' as *;
+@use '../components/Navbar';
+@use '../pages/AssignmentList';
+@use '../pages/AssignmentAttempt';
+
+.app-container {
+    min-height: 100vh;
+    @include flex(stretch, stretch, column);
+}
+
+.main-content {
+    flex: 1;
+    padding: 2rem;
+
+    @include respond-to($sm) {
+        padding: 3rem;
+    }
+}

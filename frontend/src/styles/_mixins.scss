@@ -1,0 +1,42 @@
+@use 'variables' as *;
+
+@mixin flex($justify: center, $align: center, $direction: row) {
+  display: flex;
+  justify-content: $justify;
+  align-items: $align;
+  flex-direction: $direction;
+}
+
+@mixin glass {
+  background: $surface;
+  border: 1px solid $border;
+  border-radius: 12px;
+}
+
+@mixin glow-button($color: $primary) {
+  background: $color;
+  color: $text-on-primary;
+  border: 1px solid color-mix(in srgb, $color, $text-on-primary 10%);
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  &:hover {
+    transform: translateY(-1px);
+    background: color-mix(in srgb, $color, black 5%);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+}
+
+@mixin respond-to($breakpoint) {
+  @media (min-width: $breakpoint) {
+    @content;
+  }
+}

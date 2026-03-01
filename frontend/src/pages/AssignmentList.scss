@@ -1,0 +1,142 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.assignments-page {
+    &__header {
+        margin-bottom: 3rem;
+        @include flex(space-between, flex-end);
+        gap: 2rem;
+        flex-wrap: wrap;
+    }
+
+    .btn-new-challenge {
+        background: $surface;
+        border: 1px solid $border;
+        color: $text-main;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+        @include flex(center, center);
+        gap: 0.5rem;
+        transition: all 0.2s ease;
+
+        &:hover:not(:disabled) {
+            border-color: $primary;
+            color: $text-on-primary;
+            background: $primary;
+        }
+
+        &:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    }
+
+    &__title {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 0.5rem;
+        color: $text-main;
+    }
+
+    &__subtitle {
+        color: $text-muted;
+        font-size: 1.1rem;
+    }
+}
+
+.assignments-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 2rem;
+}
+
+.assignment-card {
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    @include flex(space-between, stretch, column);
+
+    &:hover {
+        border-color: $primary;
+        background: color-mix(in srgb, $primary, transparent 98%);
+
+        .assignment-card__btn {
+            background: $primary;
+            border-color: $primary;
+            color: $text-on-primary;
+        }
+    }
+
+    &__header {
+        @include flex(space-between, center);
+        margin-bottom: 1.25rem;
+    }
+
+    &__icon {
+        color: $text-muted;
+    }
+
+    &__title {
+        font-size: 1.25rem;
+        font-weight: 700;
+        margin-bottom: 0.75rem;
+        color: $text-main;
+    }
+
+    &__question {
+        color: $text-muted;
+        font-size: 0.95rem;
+        margin-bottom: 2rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    &__btn {
+        @include flex(center, center);
+        gap: 0.5rem;
+        padding: 12px;
+        border-radius: 10px;
+        border: 1px solid $border;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s ease;
+    }
+}
+
+.difficulty {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+
+    &--easy {
+        background: color-mix(in srgb, $success, transparent 90%);
+        color: $success;
+    }
+
+    &--medium {
+        background: color-mix(in srgb, $warning, transparent 90%);
+        color: $warning;
+    }
+
+    &--hard {
+        background: color-mix(in srgb, $error, transparent 90%);
+        color: $error;
+    }
+}
+
+.loader {
+    @include flex(center, center);
+    height: 50vh;
+    font-size: 1.2rem;
+    color: $primary;
+    font-weight: 500;
+}

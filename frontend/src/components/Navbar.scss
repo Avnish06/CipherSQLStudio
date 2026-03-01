@@ -1,0 +1,111 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.navbar {
+  height: 70px;
+  background: $surface;
+  border-bottom: 1px solid $border;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+
+  &__container {
+    max-width: 1400px;
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 2rem;
+    @include flex(space-between, center);
+  }
+
+  &__logo {
+    @include flex(center, center);
+    gap: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    color: $text-main;
+
+    &:hover {
+      .navbar__icon {
+        transform: rotate(-10deg) scale(1.1);
+      }
+    }
+  }
+
+  &__icon {
+    color: $primary;
+    transition: transform 0.3s ease;
+  }
+
+  &__links {
+    @include flex(center, center);
+    gap: 1.5rem;
+  }
+
+  &__theme-toggle {
+    background: transparent;
+    border: 1px solid $border;
+    color: $text-muted;
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    @include flex(center, center);
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $primary;
+      border-color: $primary;
+      background: color-mix(in srgb, $primary, transparent 95%);
+    }
+  }
+
+  &__user {
+    @include flex(center, center);
+    gap: 0.5rem;
+    color: $text-main;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+
+  &__logout {
+    background: transparent;
+    border: 1px solid $border;
+    color: $text-muted;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    cursor: pointer;
+    @include flex(center, center);
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: $error;
+      color: $error;
+      background: color-mix(in srgb, $error, transparent 95%);
+    }
+  }
+
+  &__link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: $text-muted;
+    transition: all 0.2s ease;
+
+    &:hover {
+      color: $primary;
+    }
+  }
+
+  &__badge {
+    padding: 2px 8px;
+    background: color-mix(in srgb, $primary, transparent 90%);
+    border: 1px solid color-mix(in srgb, $primary, transparent 80%);
+    color: $primary;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+  }
+}

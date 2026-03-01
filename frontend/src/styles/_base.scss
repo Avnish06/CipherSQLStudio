@@ -1,0 +1,50 @@
+@use 'sass:color';
+@use 'variables' as *;
+@use 'mixins' as *;
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: $font-family;
+    background-color: $background;
+    color: $text-main;
+    min-height: 100vh;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+ul {
+    list-style: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+// Global scrollbar styling
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: $background;
+}
+
+::-webkit-scrollbar-thumb {
+    background: $surface-light;
+    border-radius: 4px;
+
+    &:hover {
+        background: color-mix(in srgb, $surface-light, white 10%);
+    }
+}

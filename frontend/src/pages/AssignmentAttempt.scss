@@ -1,0 +1,411 @@
+@use 'sass:color';
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.workspace {
+    height: calc(100vh - 70px);
+    display: flex;
+    flex-direction: column;
+    background: $background;
+    overflow: hidden;
+
+    &__toolbar {
+        height: 60px;
+        background: $surface;
+        border-bottom: 1px solid $border;
+        padding: 0 1.5rem;
+        @include flex(space-between, center);
+        flex-shrink: 0;
+    }
+
+    &__status {
+        @include flex(center, center);
+        gap: 1.5rem;
+    }
+
+    &__title {
+        font-weight: 700;
+        font-size: 1.1rem;
+        color: $text-main;
+    }
+
+    &__main {
+        flex: 1;
+        display: flex;
+        overflow: hidden;
+        flex-direction: row; // Force row on larger screens
+    }
+
+    &__sidebar {
+        width: 350px;
+        background: $surface;
+        border-right: 1px solid $border;
+        overflow-y: auto;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+        flex-shrink: 0;
+    }
+
+    &__content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        background: $background;
+    }
+}
+
+.section {
+    &__title {
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        color: $text-muted;
+        letter-spacing: 1px;
+        margin-bottom: 0.75rem;
+        font-weight: 700;
+    }
+
+    &__content {
+        color: $text-main;
+        font-size: 0.95rem;
+        line-height: 1.6;
+    }
+}
+
+.schema-table {
+    background: color-mix(in srgb, $background, transparent 60%);
+    border-radius: 8px;
+    border: 1px solid $border;
+    margin-bottom: 1rem;
+
+    &__name {
+        padding: 8px 12px;
+        background: color-mix(in srgb, $primary, transparent 95%);
+        border-bottom: 1px solid $border;
+        font-size: 0.85rem;
+        font-weight: 600;
+        color: $primary;
+        @include flex(flex-start, center);
+        gap: 0.5rem;
+    }
+
+    &__cols {
+        padding: 8px 12px;
+
+        li {
+            @include flex(space-between, center);
+            font-size: 0.8rem;
+            padding: 4px 0;
+
+            .col-name {
+                color: $text-main;
+            }
+
+            .col-type {
+                color: $text-muted;
+            }
+        }
+    }
+}
+
+.editor-panel {
+    height: 60%;
+    display: flex;
+    flex-direction: column;
+    border-bottom: 1px solid $border;
+}
+
+.editor-view {
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+    background: var(--surface);
+}
+
+.panel-header {
+    height: 55px;
+    background: $surface;
+    padding: 0 1.25rem;
+    @include flex(space-between, center);
+    border-bottom: 1px solid $border;
+    flex-shrink: 0;
+
+    &__title {
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        color: $text-muted;
+    }
+
+    &__actions {
+        @include flex(center, center);
+        gap: 0.75rem;
+    }
+}
+
+.results-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background: $background;
+    min-height: 200px;
+    overflow: hidden;
+}
+
+.results-content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 1.25rem;
+}
+
+.toolbar-btn {
+    background: transparent;
+    border: none;
+    color: $text-muted;
+    @include flex(center, center);
+    gap: 0.5rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+        color: $text-main;
+    }
+}
+
+.btn-run {
+    background: $secondary;
+    border: 1px solid $secondary;
+    color: $text-on-secondary;
+    padding: 8px 16px;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+        background: $primary;
+        border-color: $primary;
+        color: $text-on-primary;
+    }
+
+    &:disabled {
+        opacity: 0.6;
+        cursor: not-allowed;
+    }
+}
+
+.btn-hint {
+    background: color-mix(in srgb, $accent, transparent 90%);
+    border: 1px solid color-mix(in srgb, $accent, transparent 70%);
+    color: $accent;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: $primary;
+        border-color: $primary;
+        color: $text-on-primary;
+    }
+}
+
+.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9rem;
+
+    th {
+        text-align: left;
+        padding: 12px;
+        background: $surface;
+        border: 1px solid $border;
+        color: $text-muted;
+        font-weight: 600;
+    }
+
+    td {
+        padding: 12px;
+        border: 1px solid $border;
+        color: $text-main;
+    }
+
+    tr:nth-child(even) {
+        background: rgba(255, 255, 255, 0.02);
+    }
+}
+
+.status-banner {
+    @include flex(flex-start, center);
+    gap: 0.75rem;
+    padding: 1rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+
+    &.success {
+        background: color-mix(in srgb, $success, transparent 90%);
+        color: $success;
+        border: 1px solid color-mix(in srgb, $success, transparent 80%);
+    }
+
+    &.error {
+        background: color-mix(in srgb, $error, transparent 90%);
+        color: $error;
+        border: 1px solid color-mix(in srgb, $error, transparent 80%);
+    }
+
+    &.info {
+        background: color-mix(in srgb, $secondary, transparent 90%);
+        color: $secondary;
+        border: 1px solid color-mix(in srgb, $secondary, transparent 80%);
+    }
+}
+
+.hint-banner {
+    @include flex(flex-start, flex-start);
+    gap: 1rem;
+    padding: 1.25rem;
+    background: color-mix(in srgb, $accent, transparent 95%);
+    border: 1px solid color-mix(in srgb, $accent, transparent 90%);
+    border-radius: 12px;
+    margin-bottom: 1.5rem;
+    color: $accent;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.error-banner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: 1rem;
+    background: color-mix(in srgb, $error, transparent 90%);
+    color: $error;
+    border: 1px solid color-mix(in srgb, $error, transparent 80%);
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+
+    .error-main {
+        @include flex(flex-start, center);
+        gap: 0.75rem;
+    }
+
+    .system-analysis {
+        background: color-mix(in srgb, $error, transparent 95%);
+        padding: 0.75rem;
+        border-radius: 4px;
+        border-left: 3px solid $error;
+        font-family: inherit;
+        color: color-mix(in srgb, $error, white 10%);
+
+        p {
+            margin: 0;
+        }
+    }
+}
+
+.explanation-banner,
+.grading-banner {
+    background: color-mix(in srgb, $primary, transparent 95%);
+    border: 1px solid color-mix(in srgb, $primary, transparent 80%);
+    border-left: 4px solid $primary;
+    padding: 1.25rem;
+    border-radius: 8px;
+    margin-bottom: 1.5rem;
+    position: relative;
+
+    h3 {
+        margin: 0 0 0.75rem 0;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: $primary;
+    }
+
+    .close-btn {
+        position: absolute;
+        top: 1rem;
+        right: 1rem;
+        background: transparent;
+        border: none;
+        color: $text-muted;
+        font-size: 0.75rem;
+        cursor: pointer;
+
+        &:hover {
+            color: $text-main;
+        }
+    }
+}
+
+.grading-banner {
+    background: color-mix(in srgb, $success, transparent 95%);
+    border-color: color-mix(in srgb, $success, transparent 80%);
+    border-left-color: $success;
+
+    h3 {
+        color: $success;
+    }
+}
+
+.btn-explain,
+.btn-grade {
+    background: color-mix(in srgb, $primary, transparent 90%);
+    border: 1px solid color-mix(in srgb, $primary, transparent 70%);
+    color: $primary;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+
+    &:hover:not(:disabled) {
+        background: $primary;
+        border-color: $primary;
+        color: $text-on-primary;
+    }
+
+    &:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+}
+
+.btn-grade {
+    background: color-mix(in srgb, $success, transparent 90%);
+    border-color: color-mix(in srgb, $success, transparent 70%);
+    color: $success;
+
+    &:hover:not(:disabled) {
+        background: $success;
+        border-color: $success;
+        color: $text-on-primary;
+    }
+}
+
+.empty-state {
+    @include flex(center, center, column);
+    height: 100%;
+    color: $text-muted;
+    gap: 1rem;
+    opacity: 0.5;
+}
